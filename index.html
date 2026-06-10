@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Léxico CRM — Plataforma de Crecimiento Inteligente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:      #F59E0B;
+      --gold-light:#FCD34D;
+      --gold-dark: #B45309;
+      --amber:     #EAB308;
+      --bg:        #09090B;
+      --bg-1:      #0F0F12;
+      --bg-2:      #18181B;
+      --bg-3:      #27272A;
+      --border:    rgba(245,158,11,0.15);
+      --border-h:  rgba(245,158,11,0.45);
+      --text:      #FAFAFA;
+      --text-2:    #A1A1AA;
+      --text-3:    #71717A;
+      --radius:    16px;
+      --radius-sm: 10px;
+      --shadow:    0 0 40px rgba(245,158,11,0.08);
+      --glow:      0 0 80px rgba(245,158,11,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── Scrollbar ────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+    /* ── Noise texture overlay ────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* ── Nav ──────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(9,9,11,0.72);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--text); -webkit-text-fill-color: var(--text-2); font-weight: 300; }
+
+    .nav-links { display: flex; gap: 36px; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-2); font-size: 0.875rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      padding: 10px 24px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--amber) 100%);
+      color: #09090B; font-weight: 700; font-size: 0.875rem;
+      border: none; border-radius: var(--radius-sm); cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 20px rgba(245,158,11,0.3);
+    }
+    .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 0 32px rgba(245,158,11,0.45); }
+
+    /* ── Hero ─────────────────────────────────────────────────── */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      overflow: hidden;
+    }
+
+    /* Animated gradient orbs */
+    .orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(100px); opacity: 0.18;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, var(--gold), transparent); top: -200px; left: -200px; }
+    .orb-2 { width: 500px; height: 500px; background: radial-gradient(circle, var(--amber), transparent); bottom: -150px; right: -150px; animation-delay: -4s; }
+    .orb-3 { width: 300px; height: 300px; background: radial-gradient(circle, #78350F, transparent); top: 40%; left: 50%; transform: translate(-50%,-50%); animation-delay: -8s; }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(40px, 30px) scale(1.1); }
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px;
+      border: 1px solid var(--border-h);
+      border-radius: 100px;
+      background: rgba(245,158,11,0.08);
+      font-size: 0.8rem; font-weight: 600; color: var(--gold);
+      letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 800; letter-spacing: -0.03em;
+      line-height: 1.05;
+      max-width: 900px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--amber) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--text-2); max-width: 600px;
+      margin-bottom: 40px; font-weight: 400;
+    }
+
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+
+    .btn-primary {
+      padding: 16px 36px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--amber) 100%);
+      color: #09090B; font-weight: 700; font-size: 1rem;
+      border: none; border-radius: var(--radius-sm); cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 0 40px rgba(245,158,11,0.35);
+      transition: all 0.25s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 60px rgba(245,158,11,0.5); }
+
+    .btn-ghost {
+      padding: 16px 36px;
+      background: transparent;
+      color: var(--text); font-weight: 600; font-size: 1rem;
+      border: 1px solid var(--border-h); border-radius: var(--radius-sm); cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+    .btn-ghost:hover { background: rgba(245,158,11,0.06); border-color: var(--gold); color: var(--gold); }
+
+    /* Metrics strip */
+    .metrics {
+      display: flex; gap: 64px; flex-wrap: wrap; justify-content: center;
+      margin-top: 80px; padding-top: 48px;
+      border-top: 1px solid var(--border);
+    }
+    .metric-item { text-align: center; }
+    .metric-item .num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .metric-item .label { font-size: 0.85rem; color: var(--text-3); margin-top: 4px; }
+
+    /* ── Section commons ──────────────────────────────────────── */
+    section { position: relative; z-index: 1; padding: 100px 24px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      font-weight: 700; letter-spacing: -0.02em;
+      line-height: 1.15; margin-bottom: 16px;
+    }
+    .section-desc { font-size: 1.05rem; color: var(--text-2); max-width: 560px; }
+
+    /* ── Feature modules ──────────────────────────────────────── */
+    #modulos { background: var(--bg-1); }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 64px;
+    }
+
+    .module-card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+    .module-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .module-card:hover { border-color: var(--border-h); box-shadow: var(--glow); transform: translateY(-4px); }
+    .module-card:hover::before { opacity: 1; }
+
+    .module-icon {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(234,179,8,0.05));
+      border: 1px solid var(--border-h);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin-bottom: 24px;
+    }
+
+    .module-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem; font-weight: 700; margin-bottom: 12px;
+      color: var(--text);
+    }
+    .module-card p { font-size: 0.9rem; color: var(--text-2); line-height: 1.7; }
+
+    .module-features { list-style: none; margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .module-features li {
+      font-size: 0.83rem; color: var(--text-2);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .module-features li::before {
+      content: '✦';
+      color: var(--gold); font-size: 0.6rem; flex-shrink: 0;
+    }
+
+    /* ── Deep-dive sections ───────────────────────────────────── */
+    .deep-section {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;
+      padding: 100px 24px;
+    }
+    .deep-section.reverse { direction: rtl; }
+    .deep-section.reverse > * { direction: ltr; }
+
+    .deep-section.alt-bg { background: var(--bg-1); }
+
+    .deep-visual {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .deep-visual::after {
+      content: ''; position: absolute; top: -40%; right: -40%;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(245,158,11,0.07), transparent);
+      border-radius: 50%;
+    }
+
+    /* Mini dashboard mockup */
+    .mock-header {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 20px;
+    }
+    .mock-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .mock-dot:nth-child(1) { background: #EF4444; }
+    .mock-dot:nth-child(2) { background: #F59E0B; }
+    .mock-dot:nth-child(3) { background: #22C55E; }
+
+    .mock-title { font-size: 0.8rem; color: var(--text-3); margin-left: 8px; }
+
+    .mock-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--bg-3); border-radius: 10px; padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+    .mock-label { font-size: 0.8rem; color: var(--text-2); }
+    .mock-badge {
+      font-size: 0.7rem; font-weight: 700; padding: 3px 10px;
+      border-radius: 100px;
+    }
+    .badge-gold { background: rgba(245,158,11,0.15); color: var(--gold); }
+    .badge-green { background: rgba(34,197,94,0.12); color: #22C55E; }
+    .badge-blue  { background: rgba(99,102,241,0.15); color: #818CF8; }
+
+    .mock-stat-row { display: flex; gap: 12px; margin-top: 16px; }
+    .mock-stat {
+      flex: 1; background: var(--bg-3); border-radius: 10px; padding: 14px;
+      text-align: center;
+    }
+    .mock-stat .sval {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem; font-weight: 700; color: var(--gold);
+    }
+    .mock-stat .slabel { font-size: 0.7rem; color: var(--text-3); margin-top: 2px; }
+
+    /* Progress bars */
+    .mock-progress { margin-top: 14px; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-3); margin-bottom: 6px; }
+    .progress-bar { height: 6px; background: var(--bg-3); border-radius: 3px; overflow: hidden; }
+    .progress-fill {
+      height: 100%; border-radius: 3px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+    }
+
+    /* Product cards mockup */
+    .mock-product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .mock-product {
+      background: var(--bg-3); border-radius: 10px; padding: 14px;
+      border: 1px solid var(--border);
+    }
+    .mock-product-img {
+      height: 60px; border-radius: 8px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+    }
+    .mock-product-name { font-size: 0.75rem; font-weight: 600; color: var(--text); }
+    .mock-product-price { font-size: 0.7rem; color: var(--gold); margin-top: 3px; }
+
+    /* Social chart mockup */
+    .mock-chart { margin-top: 14px; display: flex; align-items: flex-end; gap: 8px; height: 80px; }
+    .chart-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .chart-bar { width: 100%; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, var(--gold), var(--gold-dark)); }
+    .chart-lbl { font-size: 0.6rem; color: var(--text-3); }
+
+    /* Ads mockup */
+    .mock-ad-card {
+      background: var(--bg-3); border-radius: 10px; padding: 16px;
+      border: 1px solid var(--border); margin-bottom: 10px;
+    }
+    .ad-platform { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .ad-platform-icon { width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+    .ad-platform-name { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+    .ad-metrics { display: flex; gap: 12px; }
+    .ad-metric { font-size: 0.72rem; color: var(--text-3); }
+    .ad-metric span { color: var(--gold); font-weight: 600; }
+
+    /* ── Deep content ─────────────────────────────────────────── */
+    .deep-content .section-label { display: block; }
+
+    .feature-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .pill {
+      padding: 6px 14px;
+      background: rgba(245,158,11,0.08);
+      border: 1px solid var(--border-h);
+      border-radius: 100px;
+      font-size: 0.78rem; font-weight: 500; color: var(--gold);
+    }
+
+    /* ── Workflow / How it works ──────────────────────────────── */
+    #proceso { background: var(--bg-1); }
+
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2px; margin-top: 64px;
+      position: relative;
+    }
+    .steps-grid::before {
+      content: '';
+      position: absolute; top: 36px; left: 10%; right: 10%;
+      height: 1px; background: linear-gradient(90deg, transparent, var(--border-h), transparent);
+    }
+
+    .step-item { text-align: center; padding: 32px 24px; }
+    .step-num {
+      width: 72px; height: 72px;
+      border: 1px solid var(--border-h);
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--bg-2), var(--bg-3));
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem; font-weight: 800;
+      color: var(--gold);
+      box-shadow: 0 0 24px rgba(245,158,11,0.15);
+    }
+    .step-item h4 { font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+    .step-item p { font-size: 0.85rem; color: var(--text-2); }
+
+    /* ── Integrations ─────────────────────────────────────────── */
+    #integraciones { overflow: hidden; }
+
+    .integration-scroll {
+      display: flex; gap: 16px; margin-top: 48px;
+      animation: scroll-left 30s linear infinite;
+      width: max-content;
+    }
+    @keyframes scroll-left {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .integration-scroll:hover { animation-play-state: paused; }
+
+    .int-chip {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 24px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.875rem; font-weight: 500; color: var(--text-2);
+      white-space: nowrap;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .int-chip:hover { border-color: var(--border-h); color: var(--gold); }
+    .int-icon { font-size: 1.1rem; }
+
+    /* ── Pricing ──────────────────────────────────────────────── */
+    #precios { background: var(--bg-1); }
+
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px; margin-top: 64px;
+    }
+
+    .pricing-card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 36px;
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .pricing-card:hover { transform: translateY(-4px); box-shadow: var(--glow); }
+
+    .pricing-card.featured {
+      border-color: var(--gold);
+      box-shadow: 0 0 60px rgba(245,158,11,0.15);
+    }
+    .featured-badge {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      color: #09090B; font-size: 0.72rem; font-weight: 800;
+      padding: 4px 16px; border-radius: 100px; letter-spacing: 0.08em;
+      text-transform: uppercase; white-space: nowrap;
+    }
+
+    .plan-name { font-size: 0.8rem; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+    .plan-price {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3rem; font-weight: 800; color: var(--text);
+      line-height: 1; margin-bottom: 4px;
+    }
+    .plan-price sup { font-size: 1.4rem; vertical-align: top; margin-top: 8px; color: var(--gold); }
+    .plan-price .period { font-size: 0.9rem; font-weight: 400; color: var(--text-3); }
+    .plan-desc { font-size: 0.875rem; color: var(--text-2); margin-bottom: 32px; margin-top: 8px; }
+
+    .plan-features { list-style: none; margin-bottom: 36px; display: flex; flex-direction: column; gap: 12px; }
+    .plan-features li { font-size: 0.875rem; color: var(--text-2); display: flex; gap: 10px; align-items: flex-start; }
+    .plan-features li .check { color: var(--gold); font-size: 0.8rem; flex-shrink: 0; margin-top: 2px; }
+
+    .plan-btn {
+      width: 100%; padding: 14px;
+      font-size: 0.95rem; font-weight: 700;
+      border-radius: var(--radius-sm); border: none; cursor: pointer;
+      transition: all 0.25s; text-align: center; display: block; text-decoration: none;
+    }
+    .plan-btn-ghost {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border-h);
+    }
+    .plan-btn-ghost:hover { background: rgba(245,158,11,0.06); border-color: var(--gold); color: var(--gold); }
+    .plan-btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      color: #09090B;
+      box-shadow: 0 0 28px rgba(245,158,11,0.3);
+    }
+    .plan-btn-gold:hover { box-shadow: 0 0 48px rgba(245,158,11,0.5); transform: translateY(-1px); }
+
+    /* ── CTA Banner ───────────────────────────────────────────── */
+    .cta-section {
+      padding: 100px 24px;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(245,158,11,0.07), transparent);
+    }
+    .cta-section h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 800; letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .cta-section p { font-size: 1.1rem; color: var(--text-2); max-width: 500px; margin: 0 auto 40px; }
+
+    /* ── Footer ───────────────────────────────────────────────── */
+    footer {
+      background: var(--bg-1);
+      border-top: 1px solid var(--border);
+      padding: 64px 24px 40px;
+    }
+    .footer-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand p { font-size: 0.875rem; color: var(--text-3); margin-top: 12px; max-width: 260px; line-height: 1.7; }
+    .footer-col h5 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-3); margin-bottom: 16px; }
+    .footer-col a { display: block; font-size: 0.875rem; color: var(--text-2); text-decoration: none; margin-bottom: 10px; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid var(--border); padding-top: 24px;
+      font-size: 0.8rem; color: var(--text-3);
+    }
+
+    /* ── Responsive ───────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .deep-section { grid-template-columns: 1fr; gap: 40px; padding: 60px 20px; }
+      .deep-section.reverse { direction: ltr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 600px) {
+      .metrics { gap: 32px; }
+      .steps-grid::before { display: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════════════════════════════════════════ -->
+<nav>
+  <div class="logo">Léxico<span> CRM</span></div>
+  <div class="nav-links">
+    <a href="#modulos">Módulos</a>
+    <a href="#clientes">Clientes</a>
+    <a href="#ecommerce">E-Commerce</a>
+    <a href="#social">Social & Leads</a>
+    <a href="#precios">Precios</a>
+  </div>
+  <a href="#precios" class="nav-cta">Comenzar gratis</a>
+</nav>
+
+<!-- ══════════ HERO ═════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero-badge">Plataforma todo-en-uno · 2025</div>
+
+  <h1>
+    Todo lo que necesitas para<br />
+    <span class="highlight">crecer tu negocio</span><br />
+    en un solo lugar
+  </h1>
+
+  <p>
+    Gestiona clientes, vende productos digitales personalizables, capta leads desde redes sociales y lanza campañas publicitarias, todo desde Léxico CRM.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#precios" class="btn-primary">Prueba 14 días gratis</a>
+    <a href="#modulos" class="btn-ghost">Ver módulos →</a>
+  </div>
+
+  <div class="metrics">
+    <div class="metric-item">
+      <div class="num">4,800+</div>
+      <div class="label">Empresas activas</div>
+    </div>
+    <div class="metric-item">
+      <div class="num">2.3M</div>
+      <div class="label">Leads gestionados</div>
+    </div>
+    <div class="metric-item">
+      <div class="num">$98M</div>
+      <div class="label">En ventas procesadas</div>
+    </div>
+    <div class="metric-item">
+      <div class="num">99.9%</div>
+      <div class="label">Uptime garantizado</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MÓDULOS OVERVIEW ═════════════════════════════════ -->
+<section id="modulos">
+  <div class="container">
+    <div class="section-label">Módulos principales</div>
+    <h2 class="section-title">Cuatro pilares para escalar tu negocio</h2>
+    <p class="section-desc">Cada módulo fue diseñado para trabajar de forma independiente o integrado, adaptándose a tu flujo de trabajo.</p>
+
+    <div class="modules-grid">
+
+      <div class="module-card">
+        <div class="module-icon">👥</div>
+        <h3>Gestión de Clientes</h3>
+        <p>Centraliza cada interacción, historial de compras y comunicación de tus clientes en perfiles 360° inteligentes.</p>
+        <ul class="module-features">
+          <li>CRM con pipeline de ventas visual</li>
+          <li>Segmentación dinámica por comportamiento</li>
+          <li>Historial de comunicaciones unificado</li>
+          <li>Automatización de seguimientos</li>
+          <li>Scoring de leads con IA</li>
+        </ul>
+      </div>
+
+      <div class="module-card">
+        <div class="module-icon">🛍️</div>
+        <h3>E-Commerce Digital</h3>
+        <p>Vende productos digitales que tus clientes pueden personalizar en tiempo real antes de la compra.</p>
+        <ul class="module-features">
+          <li>Editor de personalización en vivo</li>
+          <li>Catálogo de productos digitales</li>
+          <li>Pasarela de pagos integrada</li>
+          <li>Entrega automática por email/URL</li>
+          <li>Upsells y bundles inteligentes</li>
+        </ul>
+      </div>
+
+      <div class="module-card">
+        <div class="module-icon">📲</div>
+        <h3>Social Media & Leads</h3>
+        <p>Conecta tus redes sociales, capta leads automáticamente y centralízalos en el CRM sin trabajo manual.</p>
+        <ul class="module-features">
+          <li>Bandeja de entrada omnicanal</li>
+          <li>Captura de leads desde formularios sociales</li>
+          <li>Publicación y calendario editorial</li>
+          <li>Respuestas automáticas con IA</li>
+          <li>Seguimiento de menciones y keywords</li>
+        </ul>
+      </div>
+
+      <div class="module-card">
+        <div class="module-icon">📢</div>
+        <h3>Anuncios en Redes Sociales</h3>
+        <p>Crea, lanza y optimiza campañas publicitarias en Meta, TikTok y Google desde un solo panel.</p>
+        <ul class="module-features">
+          <li>Propuestas de anuncios con IA generativa</li>
+          <li>Audiencias personalizadas desde el CRM</li>
+          <li>A/B testing automatizado</li>
+          <li>Reportes de ROAS en tiempo real</li>
+          <li>Retargeting automático de leads fríos</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ DEEP: GESTIÓN DE CLIENTES ════════════════════════ -->
+<section id="clientes" style="padding:0; background:var(--bg);">
+  <div class="deep-section container">
+    <div class="deep-content">
+      <span class="section-label">Módulo 01 — Clientes</span>
+      <h2 class="section-title">Cada cliente,<br />una historia completa</h2>
+      <p class="section-desc">Visualiza el pipeline completo, desde el primer contacto hasta el cliente fidelizado. El scoring con IA prioriza automáticamente los leads más calientes.</p>
+
+      <div class="feature-pills">
+        <span class="pill">Pipeline visual</span>
+        <span class="pill">Lead Scoring IA</span>
+        <span class="pill">Segmentación dinámica</span>
+        <span class="pill">Tareas automáticas</span>
+        <span class="pill">Email & WhatsApp</span>
+        <span class="pill">Historial 360°</span>
+      </div>
+    </div>
+
+    <div class="deep-visual">
+      <div class="mock-header">
+        <div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div>
+        <span class="mock-title">CRM — Pipeline de ventas</span>
+      </div>
+      <div class="mock-row"><span class="mock-label">🔥 Alejandro Torres — Interesado Pro</span><span class="mock-badge badge-gold">Caliente</span></div>
+      <div class="mock-row"><span class="mock-label">📧 Mariana López — Lead calificado</span><span class="mock-badge badge-blue">Seguimiento</span></div>
+      <div class="mock-row"><span class="mock-label">✅ Carlos Mendez — Cliente activo</span><span class="mock-badge badge-green">Cerrado</span></div>
+      <div class="mock-row"><span class="mock-label">💬 Sofía Reyes — Nuevo lead</span><span class="mock-badge badge-gold">Nuevo</span></div>
+      <div class="mock-stat-row">
+        <div class="mock-stat"><div class="sval">84</div><div class="slabel">Leads activos</div></div>
+        <div class="mock-stat"><div class="sval">63%</div><div class="slabel">Tasa cierre</div></div>
+        <div class="mock-stat"><div class="sval">$12K</div><div class="slabel">Pipeline valor</div></div>
+      </div>
+      <div class="mock-progress">
+        <div class="progress-label"><span>Meta mensual</span><span style="color:var(--gold)">74%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:74%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ DEEP: E-COMMERCE ═════════════════════════════════ -->
+<section id="ecommerce" style="padding:0; background:var(--bg-1);">
+  <div class="deep-section reverse container">
+    <div class="deep-content">
+      <span class="section-label">Módulo 02 — E-Commerce</span>
+      <h2 class="section-title">Productos digitales<br />que el cliente diseña</h2>
+      <p class="section-desc">Tu tienda integrada al CRM. Los clientes personalizan el producto en tiempo real: colores, textos, formatos. Una vez pagado, la entrega es instantánea y automática.</p>
+
+      <div class="feature-pills">
+        <span class="pill">Editor en tiempo real</span>
+        <span class="pill">Pagos con Stripe</span>
+        <span class="pill">Entrega instantánea</span>
+        <span class="pill">Upsell automático</span>
+        <span class="pill">Membresías</span>
+        <span class="pill">Descuentos & cupones</span>
+      </div>
+    </div>
+
+    <div class="deep-visual">
+      <div class="mock-header">
+        <div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div>
+        <span class="mock-title">Tienda digital — Catálogo</span>
+      </div>
+      <div class="mock-product-grid">
+        <div class="mock-product">
+          <div class="mock-product-img" style="background:rgba(245,158,11,0.1)">🎨</div>
+          <div class="mock-product-name">Logo Kit</div>
+          <div class="mock-product-price">$29 · Personalizable</div>
+        </div>
+        <div class="mock-product">
+          <div class="mock-product-img" style="background:rgba(99,102,241,0.1)">📕</div>
+          <div class="mock-product-name">eBook Pro</div>
+          <div class="mock-product-price">$49 · Marca propia</div>
+        </div>
+        <div class="mock-product">
+          <div class="mock-product-img" style="background:rgba(34,197,94,0.1)">🎓</div>
+          <div class="mock-product-name">Curso Online</div>
+          <div class="mock-product-price">$199 · Bundle</div>
+        </div>
+        <div class="mock-product">
+          <div class="mock-product-img" style="background:rgba(239,68,68,0.1)">🎯</div>
+          <div class="mock-product-name">Templates</div>
+          <div class="mock-product-price">$19 · Pack 10</div>
+        </div>
+      </div>
+      <div class="mock-stat-row" style="margin-top:14px">
+        <div class="mock-stat"><div class="sval">$8.4K</div><div class="slabel">Este mes</div></div>
+        <div class="mock-stat"><div class="sval">142</div><div class="slabel">Órdenes</div></div>
+        <div class="mock-stat"><div class="sval">4.9★</div><div class="slabel">Satisfacción</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ DEEP: SOCIAL & LEADS ═════════════════════════════ -->
+<section id="social" style="padding:0; background:var(--bg);">
+  <div class="deep-section container">
+    <div class="deep-content">
+      <span class="section-label">Módulo 03 — Social & Leads</span>
+      <h2 class="section-title">Tus redes sociales<br />conectadas al CRM</h2>
+      <p class="section-desc">Desde Instagram, Facebook, TikTok y LinkedIn, cada comentario, DM o interacción que genera interés se convierte automáticamente en un lead dentro de Léxico.</p>
+
+      <div class="feature-pills">
+        <span class="pill">Meta · Instagram</span>
+        <span class="pill">TikTok Business</span>
+        <span class="pill">LinkedIn Ads</span>
+        <span class="pill">Captura automática</span>
+        <span class="pill">DM → Lead en 1 clic</span>
+        <span class="pill">Calendario editorial</span>
+      </div>
+    </div>
+
+    <div class="deep-visual">
+      <div class="mock-header">
+        <div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div>
+        <span class="mock-title">Social Dashboard — Últimos 7 días</span>
+      </div>
+      <div class="mock-chart">
+        <div class="chart-bar-wrap"><div class="chart-bar" style="height:55%"></div><div class="chart-lbl">L</div></div>
+        <div class="chart-bar-wrap"><div class="chart-bar" style="height:70%"></div><div class="chart-lbl">M</div></div>
+        <div class="chart-bar-wrap"><div class="chart-bar" style="height:45%"></div><div class="chart-lbl">X</div></div>
+        <div class="chart-bar-wrap"><div class="chart-bar" style="height:90%"></div><div class="chart-lbl">J</div></div>
+        <div class="chart-bar-wrap"><div class="chart-bar" style="height:80%"></div><div class="chart-lbl">V</div></div>
+        <div class="chart-bar-wrap"><div class="chart-bar" style="height:65%"></div><div class="chart-lbl">S</div></div>
+        <div class="chart-bar-wrap"><div class="chart-bar" style="height:40%"></div><div class="chart-lbl">D</div></div>
+      </div>
+      <div class="mock-stat-row" style="margin-top:16px">
+        <div class="mock-stat"><div class="sval">312</div><div class="slabel">Nuevos leads</div></div>
+        <div class="mock-stat"><div class="sval">18K</div><div class="slabel">Alcance</div></div>
+        <div class="mock-stat"><div class="sval">4.2%</div><div class="slabel">Conversión</div></div>
+      </div>
+      <div class="mock-row" style="margin-top:12px"><span class="mock-label">📸 Instagram · @tu_marca</span><span class="mock-badge badge-green">Conectado</span></div>
+      <div class="mock-row"><span class="mock-label">🎵 TikTok Business</span><span class="mock-badge badge-green">Conectado</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ DEEP: ADS ═════════════════════════════════════════ -->
+<section style="padding:0; background:var(--bg-1);">
+  <div class="deep-section reverse container">
+    <div class="deep-content">
+      <span class="section-label">Módulo 04 — Publicidad</span>
+      <h2 class="section-title">Anuncios inteligentes<br />que convierten más</h2>
+      <p class="section-desc">La IA de Léxico analiza tu audiencia del CRM y genera propuestas de anuncios optimizados. Lanza y mide todo sin salir de la plataforma.</p>
+
+      <div class="feature-pills">
+        <span class="pill">Propuestas con IA</span>
+        <span class="pill">Meta Ads</span>
+        <span class="pill">Google Ads</span>
+        <span class="pill">TikTok Ads</span>
+        <span class="pill">Lookalike audiences</span>
+        <span class="pill">ROAS en tiempo real</span>
+      </div>
+    </div>
+
+    <div class="deep-visual">
+      <div class="mock-header">
+        <div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div>
+        <span class="mock-title">Centro de Anuncios</span>
+      </div>
+      <div class="mock-ad-card">
+        <div class="ad-platform">
+          <div class="ad-platform-icon" style="background:rgba(24,119,242,0.15)">📘</div>
+          <div class="ad-platform-name">Meta Ads — Campaña Verano</div>
+          <span class="mock-badge badge-green" style="margin-left:auto">Activo</span>
+        </div>
+        <div class="ad-metrics">
+          <div class="ad-metric">Alcance: <span>45,200</span></div>
+          <div class="ad-metric">CTR: <span>3.8%</span></div>
+          <div class="ad-metric">ROAS: <span>4.2x</span></div>
+          <div class="ad-metric">Gasto: <span>$320</span></div>
+        </div>
+      </div>
+      <div class="mock-ad-card">
+        <div class="ad-platform">
+          <div class="ad-platform-icon" style="background:rgba(234,67,53,0.15)">🔴</div>
+          <div class="ad-platform-name">Google Ads — Search</div>
+          <span class="mock-badge badge-gold" style="margin-left:auto">En revisión</span>
+        </div>
+        <div class="ad-metrics">
+          <div class="ad-metric">Impresiones: <span>8,900</span></div>
+          <div class="ad-metric">CPC: <span>$0.42</span></div>
+          <div class="ad-metric">Conv.: <span>87</span></div>
+        </div>
+      </div>
+      <div class="mock-row" style="margin-top:4px">
+        <span class="mock-label">✨ IA generó 3 propuestas de ad copy nuevas</span>
+        <span class="mock-badge badge-blue">Ver</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CÓMO FUNCIONA ═════════════════════════════════════ -->
+<section id="proceso">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="section-label">Proceso</div>
+      <h2 class="section-title">En marcha en menos de 1 hora</h2>
+      <p class="section-desc" style="margin:0 auto">Desde el registro hasta tu primera venta y tu primera campaña activa.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-item">
+        <div class="step-num">01</div>
+        <h4>Conecta tus cuentas</h4>
+        <p>Importa contactos existentes y vincula tus redes sociales en un clic.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">02</div>
+        <h4>Configura tu tienda</h4>
+        <p>Sube tus productos digitales y activa el editor de personalización.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">03</div>
+        <h4>Activa la captación</h4>
+        <p>Los leads de redes sociales fluyen automáticamente al pipeline.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">04</div>
+        <h4>Lanza anuncios con IA</h4>
+        <p>Aprueba las propuestas generadas y monitorea resultados en vivo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ INTEGRACIONES ════════════════════════════════════ -->
+<section id="integraciones" style="background:var(--bg);">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:0">
+      <div class="section-label">Integraciones</div>
+      <h2 class="section-title">Conectado con tu stack</h2>
+    </div>
+  </div>
+  <div style="position:relative; margin-top:48px; overflow:hidden;">
+    <div style="position:absolute;left:0;top:0;bottom:0;width:120px;background:linear-gradient(90deg,var(--bg),transparent);z-index:2;pointer-events:none;"></div>
+    <div style="position:absolute;right:0;top:0;bottom:0;width:120px;background:linear-gradient(270deg,var(--bg),transparent);z-index:2;pointer-events:none;"></div>
+    <div class="integration-scroll">
+      <div class="int-chip"><span class="int-icon">📘</span>Meta Business</div>
+      <div class="int-chip"><span class="int-icon">🎵</span>TikTok Ads</div>
+      <div class="int-chip"><span class="int-icon">💳</span>Stripe</div>
+      <div class="int-chip"><span class="int-icon">🔴</span>Google Ads</div>
+      <div class="int-chip"><span class="int-icon">📧</span>Mailchimp</div>
+      <div class="int-chip"><span class="int-icon">💼</span>LinkedIn Ads</div>
+      <div class="int-chip"><span class="int-icon">💬</span>WhatsApp API</div>
+      <div class="int-chip"><span class="int-icon">📊</span>Google Analytics</div>
+      <div class="int-chip"><span class="int-icon">🔗</span>Zapier</div>
+      <div class="int-chip"><span class="int-icon">📌</span>Notion</div>
+      <div class="int-chip"><span class="int-icon">🤝</span>HubSpot</div>
+      <div class="int-chip"><span class="int-icon">🛒</span>Shopify</div>
+      <!-- duplicate for seamless loop -->
+      <div class="int-chip"><span class="int-icon">📘</span>Meta Business</div>
+      <div class="int-chip"><span class="int-icon">🎵</span>TikTok Ads</div>
+      <div class="int-chip"><span class="int-icon">💳</span>Stripe</div>
+      <div class="int-chip"><span class="int-icon">🔴</span>Google Ads</div>
+      <div class="int-chip"><span class="int-icon">📧</span>Mailchimp</div>
+      <div class="int-chip"><span class="int-icon">💼</span>LinkedIn Ads</div>
+      <div class="int-chip"><span class="int-icon">💬</span>WhatsApp API</div>
+      <div class="int-chip"><span class="int-icon">📊</span>Google Analytics</div>
+      <div class="int-chip"><span class="int-icon">🔗</span>Zapier</div>
+      <div class="int-chip"><span class="int-icon">📌</span>Notion</div>
+      <div class="int-chip"><span class="int-icon">🤝</span>HubSpot</div>
+      <div class="int-chip"><span class="int-icon">🛒</span>Shopify</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PRECIOS ══════════════════════════════════════════ -->
+<section id="precios">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="section-label">Planes</div>
+      <h2 class="section-title">Precios simples y transparentes</h2>
+      <p class="section-desc" style="margin:0 auto">Sin costos ocultos. Cancela cuando quieras.</p>
+    </div>
+
+    <div class="pricing-grid">
+
+      <div class="pricing-card">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price"><sup>$</sup>49<span class="period">/mes</span></div>
+        <div class="plan-desc">Para emprendedores y freelancers que comienzan.</div>
+        <ul class="plan-features">
+          <li><span class="check">✦</span> Hasta 500 contactos</li>
+          <li><span class="check">✦</span> Pipeline de ventas básico</li>
+          <li><span class="check">✦</span> 5 productos digitales</li>
+          <li><span class="check">✦</span> 2 redes sociales conectadas</li>
+          <li><span class="check">✦</span> Reportes mensuales</li>
+        </ul>
+        <a href="#" class="plan-btn plan-btn-ghost">Comenzar</a>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="featured-badge">Más popular</div>
+        <div class="plan-name">Growth</div>
+        <div class="plan-price"><sup>$</sup>129<span class="period">/mes</span></div>
+        <div class="plan-desc">Para negocios en expansión que necesitan todo integrado.</div>
+        <ul class="plan-features">
+          <li><span class="check">✦</span> Contactos ilimitados</li>
+          <li><span class="check">✦</span> CRM con Lead Scoring IA</li>
+          <li><span class="check">✦</span> Productos digitales ilimitados + editor avanzado</li>
+          <li><span class="check">✦</span> 5 redes sociales + captura automática de leads</li>
+          <li><span class="check">✦</span> Gestión de anuncios Meta + Google</li>
+          <li><span class="check">✦</span> Propuestas de ads con IA</li>
+          <li><span class="check">✦</span> Reportes en tiempo real</li>
+          <li><span class="check">✦</span> Soporte prioritario</li>
+        </ul>
+        <a href="#" class="plan-btn plan-btn-gold">Comenzar ahora</a>
+      </div>
+
+      <div class="pricing-card">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price" style="font-size:2rem; padding-top:8px">A medida</div>
+        <div class="plan-desc">Para agencias y equipos grandes con necesidades específicas.</div>
+        <ul class="plan-features">
+          <li><span class="check">✦</span> Todo lo de Growth</li>
+          <li><span class="check">✦</span> White-label completo</li>
+          <li><span class="check">✦</span> Multi-workspace</li>
+          <li><span class="check">✦</span> API acceso completo</li>
+          <li><span class="check">✦</span> Manager de cuenta dedicado</li>
+          <li><span class="check">✦</span> SLA garantizado 99.99%</li>
+        </ul>
+        <a href="#" class="plan-btn plan-btn-ghost">Contactar ventas</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA FINAL ═════════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="container" style="position:relative;z-index:1">
+    <h2>¿Listo para escalar<br /><span style="background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">tu negocio hoy?</span></h2>
+    <p>14 días gratis, sin tarjeta de crédito. Configura todo en menos de una hora.</p>
+    <div class="hero-actions" style="justify-content:center">
+      <a href="#precios" class="btn-primary">Empezar gratis ahora</a>
+      <a href="#modulos" class="btn-ghost">Ver demostración</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Léxico<span> CRM</span></div>
+      <p>La plataforma todo-en-uno para gestionar clientes, vender productos digitales y crecer en redes sociales.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Producto</h5>
+      <a href="#">Gestión de Clientes</a>
+      <a href="#">E-Commerce Digital</a>
+      <a href="#">Social & Leads</a>
+      <a href="#">Publicidad con IA</a>
+      <a href="#">Integraciones</a>
+    </div>
+    <div class="footer-col">
+      <h5>Recursos</h5>
+      <a href="#">Documentación</a>
+      <a href="#">Blog</a>
+      <a href="#">Casos de éxito</a>
+      <a href="#">Webinars</a>
+      <a href="#">API Reference</a>
+    </div>
+    <div class="footer-col">
+      <h5>Compañía</h5>
+      <a href="#">Acerca de</a>
+      <a href="#">Precios</a>
+      <a href="#">Afiliados</a>
+      <a href="#">Contacto</a>
+      <a href="#">Privacidad</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Léxico CRM. Todos los derechos reservados.</span>
+    <span>Hecho con ♦ para crecer negocios</span>
+  </div>
+</footer>
+
+</body>
+</html>

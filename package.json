@@ -1,0 +1,15 @@
+{
+  "name": "micrm-basic",
+  "version": "1.0.0",
+  "description": "Léxico CRM — Landing page",
+  "scripts": {
+    "start": "serve -s . -l $PORT",
+    "dev": "serve -s . -l 3000"
+  },
+  "dependencies": {
+    "serve": "^14.2.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
